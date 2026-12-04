@@ -61,7 +61,7 @@ main.noTabs{margin-top:100px}
 .pcard:hover{background:#ffffff0a;border-color:#ffffff29}
 .pcard img{width:72px;height:72px;border-radius:14px;image-rendering:pixelated}
 .pcard .pn{font-size:18px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pcard .tiers{justify-content:center}
+.pcard .tiers{justify-content:center;margin:0 auto}
 .medal{position:absolute;top:-12px;left:50%;transform:translateX(-50%);padding:3px 12px;border-radius:999px;font-size:12px;color:#000;background:var(--m)}
 .p1{order:2;padding-top:36px;border-color:rgba(255,216,107,.45);box-shadow:0 0 50px -14px rgba(255,216,107,.4)}
 .p1 img{width:92px;height:92px}.p2{order:1;--m:#c9d1dc}.p3{order:3;--m:#d28a55}.p1{--m:#ffd86b}
@@ -109,7 +109,7 @@ main.noTabs{margin-top:100px}
 .who{display:flex;flex-direction:column;gap:2px;min-width:0}
 .name{font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pts{color:#ffffff75;font-size:13px;line-height:1.15}
-.tiers{display:flex;flex-wrap:nowrap;gap:11px;justify-content:flex-end;min-height:62px;padding:2px 4px}
+.tiers{display:grid;grid-template-columns:repeat(auto-fill,42px);gap:8px 11px;justify-content:end;align-content:center;max-width:calc(12*42px + 11*11px + 8px);margin-left:auto;width:100%;min-height:62px;padding:2px 4px}
 
 .tb{position:relative;display:inline-flex;flex-direction:column;align-items:center;gap:1px;width:42px;min-width:42px;isolation:isolate}
 .tb:hover{z-index:30}
@@ -164,7 +164,7 @@ main.noTabs{margin-top:100px}
   .head{display:none}
   .row{grid-template-columns:36px 52px 1fr;gap:10px;padding:12px 12px}
   .skin{width:52px;height:52px}.name{font-size:18px}.pos{font-size:17px}
-  .row .tiers{grid-column:1/-1;justify-content:flex-start;flex-wrap:wrap}
+  .row .tiers{grid-column:1/-1;justify-content:flex-start;max-width:none;margin-left:0}
   .profTop{flex-direction:column;text-align:center}.profTop .chips{justify-content:center}
 }
 
