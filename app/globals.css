@@ -776,3 +776,12 @@ img{-webkit-touch-callout:none}
   .pqMain{padding:18px 22px 22px}
   .pqSide .pqFoot{margin-top:0}
 }
+
+/* ===== 404 oldal ===== */
+.nfPage{position:fixed;inset:0;z-index:500;display:grid;place-items:center;padding:24px;background:var(--bg);overflow:auto}
+.nfBox{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0}
+.nfCode{margin:0;font-size:clamp(72px,14vw,108px);font-weight:900;letter-spacing:-.04em;line-height:1;color:#f2f2f2}
+.nfText{margin:20px 0 0;color:#ffffff9e;font-size:16px;font-weight:400}
+.nfBtn{margin-top:24px;display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid #ffffff1c;background:#ffffff0a;color:#fff;font-size:15px;font-weight:800;transition:background .15s,border-color .15s}
+.nfBtn:hover{background:#ffffff14;border-color:#ffffff38}
+.nfBtn:focus-visible{outline:2px solid #8f7cff;outline-offset:3px}
