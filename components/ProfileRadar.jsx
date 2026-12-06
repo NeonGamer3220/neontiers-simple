@@ -1,7 +1,7 @@
 import GmIcon from './GmIcon';
 import { fmtPoints, gmShort, tierColor } from '../lib/tiers';
 
-// Radar: a 13 játékmód, a távolság a tier létrán elfoglalt hely (LT5 = közel a középhez, HT1 = a szélén). Szerveroldalon rajzolt SVG, JS nélkül.
+// Radar: a 24 játékmód, a távolság a tier létrán elfoglalt hely (LT5 = közel a középhez, HT1 = a szélén). Szerveroldalon rajzolt SVG, JS nélkül.
 const C = 120, R = 74, ICON_R = 102;
 const ang = (i, n) => (-Math.PI / 2) + (i * 2 * Math.PI) / n;
 const pt = (i, n, r) => [C + r * Math.cos(ang(i, n)), C + r * Math.sin(ang(i, n))];

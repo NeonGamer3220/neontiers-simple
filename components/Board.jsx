@@ -3,27 +3,12 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import TierBadge from './TierBadge';
 import TierIcon from './TierIcon';
 import TitleTag from './TitleTag';
-import WalkingBust from './WalkingBust';
+import Head from './Head';
 import { usePlayerPopup } from './PlayerPopup';
 import { useQuery } from './useQuery';
 import { GAMEMODES, POINTS, fmtPoints } from '../lib/tiers';
 
 const STEP = 40;
-
-// 3D játékos: csak akkor épül fel, amikor a sor a képernyő közelébe ér (sok sornál így marad gyors a lista).
-function Walk3D({ id }) {
-  const ref = useRef(null);
-  const [on, setOn] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (typeof IntersectionObserver === 'undefined') return setOn(true);
-    const io = new IntersectionObserver((e) => { if (e[0].isIntersecting) { setOn(true); io.disconnect(); } }, { rootMargin: '300px' });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  return <span ref={ref} className="skinWalk">{on && <WalkingBust id={id} size={62} />}</span>;
-}
 
 export default function Board({ players }) {
   const q = useQuery().trim().toLowerCase();
@@ -55,7 +40,7 @@ export default function Board({ players }) {
       {list.slice(0, count).map(({ p, pos }, i) => (
         <button key={p.name} type="button" onClick={() => open({ ...p, rank: pos })} className={'row' + (pos && pos <= 3 ? ` top${pos}` : '') + (p.banned ? ' isBanned' : '')}>
           <span className="pos"><i>{pos}</i></span>
-          <Walk3D id={p.uuid || p.name} />
+          <Head className="skin" id={p.uuid || p.name} size={64} width={64} height={64} loading={i < 10 ? undefined : 'lazy'} fetchPriority={i < 4 ? 'high' : undefined} />
           <span className="who"><span className="name">{p.name}{p.banned && <> <TierIcon tier="BANNED" size="sm" /></>}</span><span className="pts">{fmtPoints(p.points)} pont <TitleTag points={p.points} /></span></span>
           <span className="tiers">
             {GAMEMODES.filter((g) => p.tiers[g.slug])
