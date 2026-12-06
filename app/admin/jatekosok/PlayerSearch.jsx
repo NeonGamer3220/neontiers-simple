@@ -26,7 +26,7 @@ const CD_PRESETS = [7, 14, 30, 60];
 const totalPoints = (tiers) => Object.values(tiers).reduce((s, t) => s + (POINTS[t] || 0), 0);
 const bestTier = (tiers) => Object.values(tiers).sort((a, b) => (POINTS[b] || 0) - (POINTS[a] || 0))[0] || null;
 function Ava({ p, size }) {
-  if (p.mc_uuid) return <Head id={p.mc_uuid} size={size > 48 ? 128 : 64} width={size} height={size} />;
+  if (p.mc_uuid) return <Head id={/^pending-/.test(p.mc_uuid) ? p.mc_name : p.mc_uuid} size={size > 48 ? 128 : 64} width={size} height={size} />;
   if (p.discord_avatar) return <img src={p.discord_avatar} alt="" width={size} height={size} />;
   const ch = String(p.mc_name || p.discord_name || '?').slice(0, 1).toUpperCase();
   return <span className="adm-ava" style={{ width: size, height: size, fontSize: Math.round(size * 0.45) }} aria-hidden="true">{ch}</span>;
@@ -211,7 +211,7 @@ function Detail({ p, act, msg, canDelete, canUnban, reviewChanges, canCooldown, 
   return (
     <section className="adm-card">
       <div className="adm-pHead">
-        <Head id={p.mc_uuid} size={128} width={96} height={96} />
+        <Head id={/^pending-/.test(p.mc_uuid || '') ? p.mc_name : p.mc_uuid} size={128} width={96} height={96} />
         <div>
           <h2 className="adm-pName">{p.mc_name}</h2>
           <p className="adm-pId">Discord ID: {p.discord_id}</p>

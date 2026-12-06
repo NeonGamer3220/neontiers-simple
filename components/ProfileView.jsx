@@ -54,7 +54,7 @@ export default function ProfileView({ prof }) {
   return (
     <section className="ply" style={{ '--tc': title.color }}>
       <header className="plyHero">
-        <div className="plyPedestal"><Head id={uuid} type="body" size={160} height="116" /></div>
+        <div className="plyPedestal"><Head id={uuid || name} type="body" size={160} height="116" /></div>
         <div className="plyId">
           <div className="plyChips">
             <TitleTag points={points} className="big" />
@@ -123,7 +123,7 @@ export default function ProfileView({ prof }) {
               <h2 className="plyH sm">A ranglistán körülötte</h2>
               <div className="plyNbs">
                 <Neighbor n={above} dir="up" />
-                <div className="plySelf"><Head id={uuid} size={64} width={32} height={32} /><div><b>{name}</b><small>#{rank}</small></div><span>{fmtPoints(points)} pont</span></div>
+                <div className="plySelf"><Head id={uuid || name} size={64} width={32} height={32} /><div><b>{name}</b><small>#{rank}</small></div><span>{fmtPoints(points)} pont</span></div>
                 <Neighbor n={below} dir="down" />
               </div>
             </div>

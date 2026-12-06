@@ -81,7 +81,7 @@ export default function Navbar() {
             <div className="searchDropdown">
               {suggestions.map((p) => (
                 <button key={p.name} type="button" className="searchDropdownItem" onClick={() => { setFocus(false); open({ name: p.name, uuid: p.uuid, points: p.points }); }}>
-                  <Bust id={p.uuid} size={64} width="22" height="22" />
+                  <Bust id={p.uuid || p.name} size={64} width="22" height="22" />
                   <span>{p.name}</span><span className="searchDropdownPoints">{fmtPoints(p.points)} pont</span>
                 </button>
               ))}

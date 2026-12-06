@@ -36,7 +36,7 @@ export default function TierColumns({ players }) {
               const col = tierColor(p.tier);
               return (
                 <button key={p.name} type="button" onClick={() => open({ name: p.name, uuid: p.uuid })} className="modeTierPlayer" style={{ '--pa': col }}>
-                  <Bust className="modeTierSkin" id={p.uuid} size={64} width="38" height="38" loading="lazy" />
+                  <Bust className="modeTierSkin" id={p.uuid || p.name} size={64} width="38" height="38" loading="lazy" />
                   <span className="modeTierName">{p.name}</span>
                   <TierIcon tier={p.tier} size="sm" />
                 </button>
