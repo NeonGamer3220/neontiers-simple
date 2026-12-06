@@ -29,10 +29,11 @@ export function PlayerCard({ player, loading, failed, onClose, titleId }) {
   const best = have[0];
   return (
     <div className="pqCard" role="dialog" aria-modal="true" aria-labelledby={titleId} style={title ? { '--tc': title.color } : undefined}>
+      <button type="button" className="pqClose" onClick={onClose} aria-label="Bezárás">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+      <div className="pqSide">
       <header className="pqHead">
-        <button type="button" className="pqClose" onClick={onClose} aria-label="Bezárás">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
-        </button>
         <div className="pqBust"><Bust id={player.uuid || player.name} size={128} width="96" height="96" /></div>
         <div className="pqWho">
           <h2 id={titleId} className="pqName">{player.name}</h2>
@@ -52,6 +53,12 @@ export function PlayerCard({ player, loading, failed, onClose, titleId }) {
       )}
       {player.points != null && <TitleProgress points={player.points} compact />}
 
+      <footer className="pqFoot">
+        <Link className="pqBtn" href={`/jatekosok/${encodeURIComponent(player.name)}`} onClick={onClose}>Teljes profil</Link>
+        <CopyLink name={player.name} className="pqCopy" label="Link" />
+      </footer>
+      </div>
+      <div className="pqMain">
       {loaded ? (
         <>
           {best && (
@@ -77,10 +84,7 @@ export function PlayerCard({ player, loading, failed, onClose, titleId }) {
       )}
       {loading && <span className="sr" role="status">Betöltés…</span>}
 
-      <footer className="pqFoot">
-        <Link className="pqBtn" href={`/jatekosok/${encodeURIComponent(player.name)}`} onClick={onClose}>Teljes profil</Link>
-        <CopyLink name={player.name} className="pqCopy" label="Link" />
-      </footer>
+      </div>
     </div>
   );
 }

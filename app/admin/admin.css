@@ -5,7 +5,7 @@
 .adm h1,.adm h2,.adm h3,.adm h4{font-weight:800}
 .adm a{color:inherit;text-decoration:none}
 .adm code{background:rgb(var(--fg) / 8%);border-radius:6px;padding:2px 7px;font-size:12px}
-.adm .r{color:#ff4040}.adm .g{color:#5edc2b}
+.adm .r{color:#b44dff}.adm .g{color:#33b8ff}
 .adm ::selection{background:#8f7cff59}
 .adm ::-webkit-scrollbar{width:10px;height:10px}.adm ::-webkit-scrollbar-thumb{background:#8f7cff59;border-radius:99px;border:2px solid transparent;background-clip:padding-box}
 .adm button:focus-visible,.adm input:focus-visible,.adm select:focus-visible,.adm textarea:focus-visible,.adm a:focus-visible{outline:2px solid #8f7cff99;outline-offset:2px}

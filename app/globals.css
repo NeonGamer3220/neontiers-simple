@@ -16,7 +16,7 @@ img{display:block;max-width:100%}
 .navInner{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:20px;min-height:78px;padding:14px 24px;background:var(--panel);border:1px solid var(--border);border-radius:18px;box-shadow:0 16px 42px #0000004d}
 .navLogo{display:flex;align-items:center;gap:10px;justify-self:start;font-size:20px;letter-spacing:-.04em}
 .navLogo img{width:34px;height:34px;border-radius:9px;object-fit:cover}
-.r{color:#ff4040}.g{color:#5edc2b}
+.r{color:#b44dff}.g{color:#33b8ff}
 .navLinks{display:flex;gap:4px;justify-content:center}
 .navLink{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.45);font-size:15px;padding:8px 14px;border-radius:6px;transition:color .15s,background .15s}
 .navLink:hover,.navLink.active{color:#fff;background:rgba(255,255,255,.06)}
@@ -630,7 +630,7 @@ img{-webkit-touch-callout:none}
 
 /* ===== Játékos pop-up ===== */
 .pqBg{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:20px;background:#000000b8;backdrop-filter:blur(4px);animation:pqFade .16s ease-out}
-.pqWrap{width:100%;max-width:470px;max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow-y:auto;overscroll-behavior:contain;border-radius:26px;animation:pqIn .22s cubic-bezier(.2,.8,.2,1)}
+.pqWrap{width:100%;max-width:880px;max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow-y:auto;overscroll-behavior:contain;border-radius:26px;animation:pqIn .22s cubic-bezier(.2,.8,.2,1)}
 .pqCard{position:relative;display:flex;flex-direction:column;gap:16px;padding:0 0 22px;background:#0e1116;border:1px solid var(--border-strong);border-radius:26px;box-shadow:0 30px 90px #000000b0;overflow:hidden}
 .pqHead{position:relative;display:flex;align-items:center;gap:18px;padding:26px 60px 20px 26px;background:linear-gradient(120deg,color-mix(in srgb,var(--tc,#8f7cff) 22%,transparent),transparent 72%)}
 .pqBust{flex:none;width:96px;height:96px}.pqBust img{width:96px;height:96px;object-fit:contain;image-rendering:pixelated}
@@ -758,3 +758,21 @@ img{-webkit-touch-callout:none}
 .row.isBanned .skinWalk{filter:grayscale(.7)}
 /* ranglista: a figura feljebb, a fej a keret tetejénél kezdődik, az alja elhalványul */
 .row .skinWalk .wb-stage{-webkit-mask-image:linear-gradient(#000 90%,transparent 100%);mask-image:linear-gradient(#000 90%,transparent 100%)}
+
+/* ===== Játékos pop-up: vízszintes elrendezés (bal: profil, jobb: eredmények) ===== */
+.pqCard{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:0;padding:0}
+.pqSide{display:flex;flex-direction:column;gap:16px;padding:0 0 22px;border-right:1px solid #ffffff12;background:linear-gradient(180deg,color-mix(in srgb,var(--tc,#8f7cff) 8%,transparent),transparent 70%)}
+.pqSide .pqHead{padding:26px 22px 4px}
+.pqSide .pqName{font-size:24px}
+.pqSide .pqFoot{margin-top:auto}
+.pqMain{display:flex;flex-direction:column;gap:14px;min-width:0;padding:56px 28px 26px;justify-content:flex-start}
+.pqMain .pqBest,.pqMain .pqNote,.pqMain .pqNone{margin:0}
+.pqMain .pqModes,.pqMain .pqSk{padding:0}
+.pqMain .pqNote,.pqMain .pqNone{text-align:left}
+@media (max-width:700px){
+  .pqCard{grid-template-columns:1fr}
+  .pqSide{border-right:0;border-bottom:1px solid #ffffff12}
+  .pqSide .pqHead{padding:22px 56px 4px 20px}
+  .pqMain{padding:18px 22px 22px}
+  .pqSide .pqFoot{margin-top:0}
+}
