@@ -243,7 +243,15 @@ button.row{width:100%;box-sizing:border-box}
 button.pcard{text-align:center}
 button.modeTierPlayer{width:100%;box-sizing:border-box}
 button.searchDropdownItem{width:100%;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.06);border-radius:0}
-.skin,.pcard img,.modeTierSkin,.searchDropdownItem img{border-radius:0;object-fit:contain;image-rendering:pixelated}
+.skin,.pcard img,.modeTierSkin,.searchDropdownItem img{object-fit:contain;image-rendering:pixelated}
+/* lekerekített fejek (UICorner) */
+.skin{border-radius:16px}
+.pcard img{border-radius:18px}.p1 img{border-radius:22px}
+.modeTierSkin{border-radius:9px}
+.searchDropdownItem img{border-radius:7px}
+.pqBust img{border-radius:20px}
+.ttHead,.ttWinner img,.ttChip img{border-radius:8px}
+@media (max-width:760px){.skin{border-radius:14px}}
 .skin{transform:none}
 
 
